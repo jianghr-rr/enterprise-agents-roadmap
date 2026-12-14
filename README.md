@@ -46,7 +46,16 @@ flowchart LR
 
 ```text
 enterprise-agents-roadmap/
-├── README.md                                  # 5 大阶段总看板与打卡指南
+├── README.md                                  # 5 大阶段总看板、打卡与 SDD 指南
+├── .specify/                                  # GitHub Spec Kit 治理与模板骨架
+│   ├── memory/constitution.md                 # 项目工程宪章（依赖隔离 / 脱敏 / Prompt / 验收门槛）
+│   ├── templates/                             # spec / plan / tasks / checklist 标准模板
+│   └── scripts/bash/                          # Spec Kit 分支与特性脚手架脚本
+├── .agents/skills/ & .claude/skills/          # Antigravity（默认）与 Claude Code Spec Kit 技能集成
+├── specs/                                     # 按 001-<feature> 管理的 Spec / Plan / Tasks
+│   └── README.md
+├── projects/                                  # 按模块隔离的 uv Python 3.11+ 工程代码区
+│   └── README.md
 ├── schedule/
 │   └── agents_study_schedule.md               # 10 周完整每日打卡课表（含 70 天细化安排）
 └── notes/                                     # 按 5 大阶段沉淀架构图、Prompt 设计与实操复盘
@@ -70,3 +79,13 @@ enterprise-agents-roadmap/
    git commit -m "docs(w01): complete Agent paradigms & GitHubSentinel v0.1 notes, closes #1"
    git push origin main
    ```
+
+---
+
+## Spec-Driven Development（Spec Kit）工作流
+
+仓库已接入 **GitHub Spec Kit**（`specify-cli`），用于规范三大 Agent 项目、LangGraph 实验及自研 MCP Server / A2A Demo 的工程落地：
+
+1. **项目宪章**：所有工程规范（`uv` + Python 3.11+ 子工程隔离、零密钥 `.env.example` 脱敏、Prompt 资产化、离线 `pytest` 单测门槛等）见 [constitution.md](.specify/memory/constitution.md)。
+2. **五步标准流**：`Constitution → Specify → Plan → Tasks → Implement`（在 Antigravity 或 Claude Code 中依次使用 `/speckit-specify` → `/speckit-plan` → `/speckit-tasks` → `/speckit-implement`）。
+3. **索引与目录**：需求规格统一归档于 [specs/README.md](specs/README.md)（`001-<feature-name>`），可运行工程代码隔离落地于 [projects/README.md](projects/README.md)。

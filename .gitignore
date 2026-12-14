@@ -37,3 +37,18 @@ node_modules/
 *.key
 *.pem
 *.log
+
+# AI Agents, Multimodal & Local Runtime Artifacts
+outputs/
+*.db
+*.sqlite
+*.sqlite3
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.gguf
